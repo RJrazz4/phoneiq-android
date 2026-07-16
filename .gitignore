@@ -1,0 +1,6 @@
+# Ignore build artifacts
+app/.gradle/
+app/app/build/
+app/build/
+node_modules/
+*.log

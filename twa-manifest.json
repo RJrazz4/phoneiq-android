@@ -1,0 +1,42 @@
+{
+  "packageId": "com.phoneiq.app",
+  "host": "rjrazz4.github.io",
+  "name": "PhoneIQ",
+  "launcherName": "PhoneIQ",
+  "display": "standalone",
+  "themeColor": "#131921",
+  "themeColorDark": "#0f1117",
+  "navigationColor": "#131921",
+  "navigationColorDark": "#0f1117",
+  "navigationDividerColor": "#131921",
+  "navigationDividerColorDark": "#0f1117",
+  "backgroundColor": "#131921",
+  "enableNotifications": false,
+  "startUrl": "/mobile-experience-hub/",
+  "iconUrl": "https://rjrazz4.github.io/mobile-experience-hub/assets/icons/icon-512.png",
+  "maskableIconUrl": "https://rjrazz4.github.io/mobile-experience-hub/assets/icons/icon-512.png",
+  "shortcuts": [],
+  "signingKey": {
+    "path": "./phoneiq-keystore.jks",
+    "alias": "phoneiq"
+  },
+  "appVersionCode": 1,
+  "appVersionName": "1.0.0",
+  "splashScreenFadeOutDuration": 300,
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "orientation": "portrait",
+  "fingerprints": [],
+  "additionalTrustedOrigins": [],
+  "retainedBundles": [],
+  "playBilling": null,
+  "features": {},
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableWebShareTarget": false,
+  "fullScopeUrl": "https://rjrazz4.github.io/mobile-experience-hub/",
+  "minSdkVersion": 23,
+  "fallbackType": "customtabs",
+  "webManifestUrl": "https://rjrazz4.github.io/mobile-experience-hub/manifest.json"
+}
