@@ -1,0 +1,45 @@
+name: Build PhoneIQ Android AAB
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build Release AAB
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - name: Make Gradle wrapper executable
+        run: chmod +x app/gradlew
+
+      - name: Build Release AAB
+        working-directory: app
+        run: ./gradlew bundleRelease --no-daemon
+
+      - name: Sign AAB with keystore
+        run: |
+          jarsigner -verbose -sigalg SHA256withRSA -digestalg SHA-256 \
+            -keystore phoneiq-keystore.jks \
+            -storepass phoneiq123 \
+            -keypass phoneiq123 \
+            app/app/build/outputs/bundle/release/app-release.aab \
+            phoneiq
+
+      - name: Upload AAB artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PhoneIQ-v1.0.0-release
+          path: app/app/build/outputs/bundle/release/app-release.aab
+          retention-days: 90
